@@ -86,6 +86,15 @@ h1 span {color:#dbeaff; background:linear-gradient(165deg,#fff 25%,#c5daf9 92%);
 .intro p {font-size:clamp(17px,1.36vw,22px); color:#b3bac9; line-height:1.6; margin:21px auto 0; text-wrap:balance; animation:enter 1.04s .06s var(--curve) both}
 :lang(en) .intro p {max-width:630px; line-height:1.45}
 .intro .actions {margin-top:32px; animation:enter .84s .12s var(--curve) both}
+.packages .button {min-width:168px}
+.package-meta, .release-links {display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:0 24px; font-size:14px}
+.package-meta {margin:7px auto -12px; color:var(--muted); animation:enter .82s .18s var(--curve) both}
+.watch, .release-links a {display:inline-flex; align-items:center; gap:6px; min-height:44px; font-weight:500}
+.package-meta span a {display:inline-block; padding:10px 0}
+.watch .i {width:15px; height:15px}
+.watch, .setup-info a, .release-links a {color:var(--accent)}
+.package-meta a, .setup-info a, .release-links a {transition:color .25s; text-underline-offset:4px}
+.package-meta a:hover, .setup-info a:hover, .release-links a:hover {color:white; text-decoration:underline}
 @keyframes enter {from {opacity:0; transform:translateY(16px)} to {opacity:1; transform:none}}
 @keyframes arrive {from {opacity:.38; translate:0 18px} to {opacity:1; translate:none}}
 .editor {animation:arrive .76s .12s var(--curve) backwards}
@@ -259,6 +268,12 @@ details p {padding-bottom:26px; font-size:16px}
 .get h2 {margin-bottom:18px}
 .get .actions {margin:34px auto 24px; flex-wrap:wrap}
 .get .availability {max-width:35em; margin:23px auto; font-size:16px}
+.setup-info {max-width:620px; margin:auto}
+.setup-info p {font-size:15px; line-height:1.65; text-wrap:balance}
+.setup-info p + p {margin-top:10px}
+.setup-info a {white-space:nowrap; text-decoration:underline}
+.release-links {margin:20px auto 0; padding-top:12px; border-top:1px solid var(--line); max-width:620px}
+.release-links .i {width:15px; height:15px}
 .build {width:min(100%,590px); margin:32px auto 0; text-align:left; border-top:1px solid var(--line)}
 .build summary {font-size:16px}
 .build p {font-size:15px; padding-bottom:20px}
@@ -357,6 +372,11 @@ footer div {margin-left:auto; gap:32px}
   .intro p {max-width:20em; font-size:15px}
   .intro p span {display:block}
   .actions .i {width:17px}
+  .packages .button {min-width:0; padding-inline:14px}
+  .package-meta {gap:0 16px; font-size:13px}
+  .package-meta:lang(en) {flex-direction:column}
+  .package-meta:lang(en) .watch {margin-top:-4px}
+  .setup-info p {text-align:start; text-wrap:pretty; font-size:14px}
   .canvas h2 span, .copy h2 span {display:block}
   .copy h2, .canvas h2 {font-size:clamp(36px,9vw,46px)}
   .canvas p {max-width:23em; font-size:15px}
@@ -364,6 +384,10 @@ footer div {margin-left:auto; gap:32px}
 }
 @media(max-width:380px) {
   .button {font-size:14px; padding:0 12px}
+  .packages .button {padding-inline:12px}
+  .packages:lang(en) .i {display:none}
+  .package-meta {gap:0 12px; font-size:12px}
+  .release-links {gap:0 14px; font-size:13px}
   :lang(en) .interactive .chapter {font-size:12px; text-align:center}
   .ratios button {min-width:78px}
   .build code {font-size:13px}
