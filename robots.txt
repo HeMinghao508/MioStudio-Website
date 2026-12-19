@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://heminghao508.github.io/MioStudio-Website/sitemap.xml
