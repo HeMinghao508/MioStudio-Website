@@ -145,16 +145,24 @@ h1 span {color:#dbeaff; background:linear-gradient(165deg,#fff 25%,#c5daf9 92%);
 .reveal {opacity:0; translate:0 var(--lift,18px)}
 .reveal.visible {opacity:1; translate:none; transition:opacity .45s var(--lead,0s),translate .78s var(--curve) var(--lead,0s)}
 .reveal:focus-within {opacity:1; translate:none; transition:none}
-.speed .player, .walkthrough .copy, .speech .timing, .faq > div {--lead:.07s}
+.updates .player, .speed .player, .walkthrough .copy, .speech .timing, .faq > div {--lead:.07s}
 .canvas p, .get h2 {--lift:12px; --lead:.045s}
 .format-view {--lift:24px}
 .ratios, .get .actions {--lead:.09s; --lift:10px}
 
-/* Chapter viewer */
+/* Release highlights and chapter viewer */
 .split {display:grid; grid-template-columns:minmax(0, .77fr) minmax(0,1.23fr); align-items:center; gap:clamp(48px,6vw,110px)}
-.walkthrough {padding-block:calc(var(--space)*.5)}
+.demo {padding-block:calc(var(--space)*.5)}
+.updates.split {row-gap:0}
+.updates .copy {align-self:end}
+.updates .version {font-weight:600; font-size:15px; color:var(--accent); letter-spacing:.025em}
+.updates h2 {margin:10px 0 18px}
+.updates .player {grid-area:1/2/3/3}
+.updates ul {align-self:start; margin:24px 0 0; padding:17px 0 0 1.1em; border-top:1px solid var(--line); color:#cccfda; font-size:clamp(15px,1.14vw,17px); line-height:1.58; text-wrap:pretty; --lead:.12s}
+.updates li::marker {color:var(--accent)}
+.updates li + li {margin-top:10px}
 .walkthrough .chapter-body {text-wrap:pretty}
-.walkthrough video {outline:1px solid var(--line); outline-offset:-1px}
+.demo video {outline:1px solid var(--line); outline-offset:-1px}
 .stamp {font-size:14px; font-variant-numeric:tabular-nums; font-weight:500; align-self:center}
 .chapter[aria-pressed=true] .stamp {color:var(--accent)}
 .copy h2 span {display:block}
@@ -285,7 +293,8 @@ footer span {font-size:14px; color:var(--muted)}
 footer div {margin-left:auto; gap:32px}
 
 @media(min-width:881px) and (max-width:1100px) {
-  nav {left:46%; gap:20px}
+  nav {position:static; transform:none; gap:clamp(13px,calc(6vw - 40px),20px)}
+  nav a {font-size:13px}
 }
 @media(min-width:721px) {
   .interactive .chapter {position:relative}

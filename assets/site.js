@@ -74,7 +74,8 @@
   gap.addEventListener('input', updateGap)
   updateGap()
 
-  function chapterPlayer(section) {
+  const demos = many('.demo video')
+  function demoPlayer(section) {
     const find = selector => section.querySelector(selector)
     const clip = find('video')
     const speeds = many('#speed-film video')
@@ -129,6 +130,7 @@
     function takeAudio() {
       if (clip.muted) return
       speedHasAudio = false
+      for (const other of demos) if (other !== clip) other.muted = true
       for (const video of speeds) if (!video.muted) video.pause()
     }
     function choose(time) {
@@ -162,6 +164,7 @@
     function state() {
       toggle.classList.toggle('playing', !clip.paused)
       toggle.setAttribute('aria-label', clip.paused ? toggle.dataset.play : toggle.dataset.pause)
+      if (!chapters.length) return
       if (frame !== undefined) {
         if (clip.cancelVideoFrameCallback) clip.cancelVideoFrameCallback(frame)
         else cancelAnimationFrame(frame)
@@ -174,7 +177,6 @@
     }
     clip.controls = false
     clip.muted = true
-    clip.loop = true
     find('.transport').hidden = false
     // Measure only when the text reflows (e.g. a new font or viewport).
     // All chapter states occupy the same space, even midway through a swap.
@@ -183,11 +185,13 @@
       group.style.setProperty('--note', height+'px')
     }
     section.classList.add('interactive')
-    if ('ResizeObserver' in window) {
-      const resize = new ResizeObserver(reserveNotes)
-      for (const note of notes) resize.observe(note)
-    } else addEventListener('resize',reserveNotes)
-    reserveNotes()
+    if (group) {
+      if ('ResizeObserver' in window) {
+        const resize = new ResizeObserver(reserveNotes)
+        for (const note of notes) resize.observe(note)
+      } else addEventListener('resize',reserveNotes)
+      reserveNotes()
+    }
     clip.addEventListener('play', state)
     clip.addEventListener('pause', state)
     clip.addEventListener('volumechange', syncSound)
@@ -205,7 +209,7 @@
     clip.addEventListener('click', togglePreview)
     volume.addEventListener('click', () => {
       clip.muted = !clip.muted
-      if (!clip.paused) takeAudio()
+      takeAudio()
     })
     if (clip.dataset.poster) {
       if (supportsIO) {
@@ -230,5 +234,5 @@
       }, {threshold:[0,.25]}).observe(clip)
     }
   }
-  chapterPlayer(one('#editor'))
+  many('.demo').forEach(demoPlayer)
 })()
