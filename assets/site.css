@@ -51,7 +51,7 @@ h2 span {color:#929aa9}
 @supports (corner-shape:superellipse(1.5)) {
   :root {--corner-scale:1.4}
 }
-.brand img, .get img, .nav::before, .shell::before, .shell img, .timeline-toggle,
+.brand img, .get img, .nav::before, .shell img, .timeline-toggle,
 #reel, .player video, #speed-film, .formats, .ratios i, .build code {
   border-radius:calc(var(--corner-radius) * var(--corner-scale,1));
   corner-shape:superellipse(1.5);
@@ -105,8 +105,7 @@ h1 span {color:#dbeaff; background:linear-gradient(165deg,#fff 25%,#c5daf9 92%);
 .editor {position:absolute; inset:0; display:block; pointer-events:none}
 .editor > video, .editor > button {pointer-events:auto}
 .shell {position:absolute; inset:0; opacity:0; pointer-events:none; will-change:opacity; contain:layout style}
-.shell::before {content:""; position:absolute; inset:clamp(-6px,-.4vw,-3px); z-index:-1; --corner-radius:clamp(13px,1.45vw,23px); background:#222429; box-shadow:inset 0 1px 0 #ffffff25,inset 0 0 0 1px #ffffff10}
-.shell img {width:100%; --corner-radius:clamp(10px,1.05vw,17px); outline:1px solid #05060a62}
+.shell img {width:100%; --corner-radius:clamp(10px,1.05vw,17px)}
 .timeline {position:absolute; inset:0; container-type:inline-size; pointer-events:none}
 .timecode {position:absolute; left:42.826%; top:74.28%; transform:translateY(-50%); font:600 .7653cqw/1.4 "Segoe UI",sans-serif; font-variant-numeric:tabular-nums; color:#f1f1f1; display:flex}
 .timecode > span {overflow:hidden; height:1.4em}
