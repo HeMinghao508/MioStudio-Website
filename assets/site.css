@@ -107,15 +107,16 @@ h1 span {color:#dbeaff; background:linear-gradient(165deg,#fff 25%,#c5daf9 92%);
 .shell {position:absolute; inset:0; opacity:0; pointer-events:none; will-change:opacity; contain:layout style}
 .shell img {width:100%; --corner-radius:clamp(10px,1.05vw,17px)}
 .timeline {position:absolute; inset:0; container-type:inline-size; pointer-events:none}
-.timecode {position:absolute; left:42.826%; top:74.28%; transform:translateY(-50%); font:600 .7653cqw/1.4 "Segoe UI",sans-serif; font-variant-numeric:tabular-nums; color:#f1f1f1; display:flex}
+.stage {--transport-y:72.551%}
+.timecode {position:absolute; left:42.826%; top:var(--transport-y); transform:translateY(-50%); font:600 .7653cqw/1.4 "Segoe UI",sans-serif; font-variant-numeric:tabular-nums; color:#f1f1f1; display:flex}
 .timecode > span {overflow:hidden; height:1.4em}
 .timecode i {display:block; font-style:normal; white-space:pre; will-change:transform}
-.playhead {position:absolute; top:76.531%; left:0; width:.893%; height:21.33%; will-change:transform}
-.playhead::before {content:""; display:block; width:100%; aspect-ratio:14/13; background:#579bff; clip-path:polygon(0 0,100% 0,100% 54%,50% 100%,0 54%)}
+.playhead {position:absolute; top:74.796%; left:0; width:.893%; bottom:2.143%; will-change:transform}
+.playhead::before {content:""; display:block; width:100%; aspect-ratio:14/15; background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-7 -0.5 14 15'%3E%3Cpath fill='%23579bff' stroke='white' stroke-opacity='.345' stroke-width='.75' d='M0 14L-4.4 10.1A6 6 0 1 1 4.4 10.1Z'/%3E%3C/svg%3E")}
 .playhead::after {content:""; position:absolute; top:4%; bottom:0; left:45%; width:max(.6px,11%); background:#579bff}
-.transport-icon {display:grid; position:absolute; top:74.286%; left:50.032%; width:1.3%; transform:translate(-50%,-50%); color:#111}
+.transport-icon {display:grid; position:absolute; top:var(--transport-y); left:50.032%; width:1.3%; transform:translate(-50%,-50%); color:#111}
 .transport-icon .i {width:100%; height:auto}
-.timeline-toggle {visibility:hidden; position:absolute; top:74.2857%; left:50.032%; transform:translate(-50%,-50%); min-width:26px; width:2.05%; aspect-ratio:1; --corner-radius:25%}
+.timeline-toggle {visibility:hidden; position:absolute; top:var(--transport-y); left:50.032%; transform:translate(-50%,-50%); min-width:26px; width:2.05%; aspect-ratio:1; --corner-radius:25%}
 .stage.docked .timeline-toggle {visibility:visible}
 .timeline-toggle:hover {background:#589bff42}
 #reel {position:absolute; inset:0 auto auto 0; width:100%; height:auto; aspect-ratio:4/3; transform-origin:0 0; --corner-radius:clamp(14px,1.5vw,24px); background:#0b0d12; box-shadow:0 0 0 1px #ffffff1f; will-change:transform; cursor:pointer}

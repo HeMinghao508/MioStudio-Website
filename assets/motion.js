@@ -23,7 +23,7 @@
 
   // WPF's preview and timeline coordinates in the 1568 × 980 editor layout.
   // One video runs on its own clock. Scrolling only changes its screen rectangle.
-  const preview = {x:244.106667, y:116, width:714.666667}
+  const preview = {x:255.44, y:116, width:692}
   let layout
   let animation, lastTick, travel, previousY
   let velocity = 0
